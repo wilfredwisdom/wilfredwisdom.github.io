@@ -39,6 +39,9 @@
     $('topics').innerHTML = list.length ? list.map(t => chip(t, st.topics.has(t))).join('') : '<span class="hint">Write your topics in the box below.</span>';
   }
   $('avail').innerHTML = SLOTS.map(s => chip(s, false)).join('');
+  // ad tracking: ?src=flyer etc. (kept for the visit, pre-picks "How did you hear about me?")
+  const SRC = (() => { try { const v = (new URLSearchParams(location.search).get('src') || sessionStorage.getItem('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); if (v) sessionStorage.setItem('src', v); return v; } catch (e) { return ''; } })();
+  { const m = {friend: 'A friend', referral: 'A friend', facebook: 'Facebook', fbgroup: 'Facebook', nextdoor: 'Nextdoor', insta: 'Instagram or TikTok', tiktok: 'Instagram or TikTok', school: 'My school', college: 'My school', google: 'Google'}; if (m[SRC]) $('heard').value = m[SRC]; }
   { const t = new Date(); $('exam').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
 
   // segmented single-choice buttons
@@ -128,7 +131,7 @@
       'Hardest part': $('hard').value.trim(), 'Free times': [...st.avail].join(', '), 'Option': st.plan,
       'Name': $('name').value.trim(), 'Student name': $('student').value.trim(), 'Email': $('email').value.trim(),
       'Phone': $('phone').value.trim(), 'Contact by': st.contactBy, 'Parent name': $('pname').value.trim(),
-      'Parent email': $('pemail').value.trim(), 'Heard about me': $('heard').value, 'Referred by': $('ref').value.trim()
+      'Parent email': $('pemail').value.trim(), 'Heard about me': $('heard').value, 'Referred by': $('ref').value.trim(), 'Link source': SRC
     };
     for (const k of Object.keys(d)) if (!d[k]) delete d[k];
     return d;
