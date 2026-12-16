@@ -19,7 +19,8 @@
     'Intro Biology': BIO, 'Other': []
   };
   const SLOTS = ['Sat morning', 'Sat afternoon', 'Sun morning', 'Sun afternoon', 'Mon evening', 'Tue evening', 'Wed evening', 'Thu evening'];
-  const PRICE = {'High school': [35, 130], 'College': [45, 170]};
+  const PRICE = {'High school': [55, 199], 'AP': [65, 235], 'College': [65, 235], 'Orgo': [75, 270]};
+  const tier = () => { const c = $('course') ? $('course').value : ''; if (/^AP /.test(c)) return 'AP'; if (/Organic|Biochem/.test(c)) return 'Orgo'; return st.level === 'College' ? 'College' : 'High school'; };
 
   const $ = id => document.getElementById(id);
   const form = $('intake');
@@ -30,7 +31,7 @@
   const chip = (v, on) => `<button type="button" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
 
   function renderPlans() {
-    const p = PRICE[st.level] || PRICE['High school'];
+    const p = PRICE[tier()];
     const opts = [['Single session', `$${p[0]}`, 'per hour'], ['4-session package', `$${p[1]}`, `saves $${p[0] * 4 - p[1]}`], ['Not sure yet', 'Free call', "we'll figure it out"]];
     $('plans').innerHTML = opts.map(o => `<button type="button" data-v="${esc(o[0])}" aria-pressed="${st.plan === o[0]}"><b>${esc(o[1])}</b>${esc(o[0])}<br><small>${esc(o[2])}</small></button>`).join('');
   }
@@ -153,6 +154,7 @@
     $('mailSum').href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent('Tutoring request: ' + (d['Course'] || ''))}&body=${encodeURIComponent(text)}`;
     $('mailSum').hidden = sent;
     $('copySum').hidden = sent;
+    if (!sent) document.querySelector('#done h3').textContent = 'Almost there!';
     if (!sent) $('doneMsg').textContent = `One more step: tap "Email it to me instead" (or copy it and email ${TO_EMAIL}) so I get your request.`;
     $('copySum').onclick = async () => { try { await navigator.clipboard.writeText(text); $('sumMsg').textContent = 'Copied.'; } catch (e) { $('sumMsg').textContent = 'Select the list above and copy it.'; } };
     $('done').scrollIntoView({block: 'start'});
