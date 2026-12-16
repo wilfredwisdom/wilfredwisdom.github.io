@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wil Wisdom Tutoring</title>
+<meta name="description" content="One-on-one chemistry, organic chemistry and biochemistry tutoring over Zoom for high school and college students. First 15-minute call is free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wilfredwisdom.github.io/">
+<meta property="og:title" content="Wil Wisdom · Chem, Orgo & Biochem Tutoring">
+<meta property="og:description" content="One-on-one tutoring over Zoom for high school and college students. First call is free.">
+<meta property="og:image" content="https://wilfredwisdom.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313493e'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-weight='bold' font-size='38' text-anchor='middle' fill='%23ffd54a'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A personal tutoring website for chemistry, organic chemistry, biochemistry and biology tutoring for high school and college students, online over Zoom. It looks like a deep green chalkboard with real molecule drawings, colored chalk notes and hand-drawn circles, then graph-paper sections listing subjects, rates, how sessions go, a step-by-step request form with course and topic picks, FAQs, an about section and email contact. Similar to a freelancer landing page or tutor profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--b1:#13493e;--b2:#0b2e28;--b3:#071f1b;--chalk:#f6f3ea;--yel:#ffd54a;--pink:#ff8fab;--sky:#8fd3ff;
+--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#122019,#e8eeeb);--soft:light-dark(#eef6f2,#15201c);--line:light-dark(#d5e4dc,#25342f);--grid:light-dark(#e4efe9,#18231f);--mut:light-dark(#4b5c55,#a7b8b0);--acc:light-dark(#0e7a63,#6fd8bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.06;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:12px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--yel);color:#122019;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 3px 0 #c9a21f;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--chalk);border:2px solid rgba(246,243,234,.45);box-shadow:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* chalkboard wallpaper: dust + faint scribbled formulas */
+.board-bg{color:var(--chalk);background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360'%3E%3Cg fill='%23f6f3ea' fill-opacity='.05' font-family='Caveat,cursive' font-size='26'%3E%3Ctext x='20' y='50'%3EPV = nRT%3C/text%3E%3Ctext x='300' y='90'%3EΔG = ΔH − TΔS%3C/text%3E%3Ctext x='60' y='170'%3EpH = pKa + log[A⁻]/[HA]%3C/text%3E%3Ctext x='340' y='230'%3ESN2%3C/text%3E%3Ctext x='30' y='290'%3EATP → ADP + Pi%3C/text%3E%3Ctext x='290' y='330'%3Ev = Vmax[S]/(Km+[S])%3C/text%3E%3C/g%3E%3C/svg%3E"),
+ radial-gradient(1200px 600px at 75% 20%,rgba(143,211,255,.10),transparent 60%),
+ radial-gradient(900px 500px at 10% 90%,rgba(255,143,171,.08),transparent 60%),
+ linear-gradient(160deg,var(--b1),var(--b2) 55%,var(--b3))}
+/* graph-paper wallpaper for light sections */
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(7,31,27,.92);backdrop-filter:blur(8px);color:var(--chalk);display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
+nav b{font:700 22px Fraunces,serif;margin-right:auto}
+nav b i{font:700 24px Caveat,cursive;color:var(--yel);font-style:normal}
+nav a.l{text-decoration:none;opacity:.85;font-size:15px}
+nav a.l:hover{opacity:1}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:700px){nav a.l{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,56px);margin-bottom:20px}
+.hero p{color:#d9e3de;font-size:18px}
+.note{font:700 30px Caveat,cursive;color:var(--pink);margin:6px 0 22px;display:flex;align-items:center;gap:10px}
+.note svg{width:64px;height:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.board{position:relative;width:100%;aspect-ratio:560/460}
+.board>svg.draw{position:absolute;inset:0;width:100%;height:100%}
+.board .c{fill:none;stroke:var(--chalk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.board .y{stroke:var(--yel)}.board .pk{stroke:var(--pink)}
+.board text{font-family:Caveat,cursive;font-weight:700;fill:var(--chalk);font-size:26px}
+.board text.y{fill:var(--yel)}.board text.pk{fill:var(--pink)}.board text.sk{fill:var(--sky)}
+.mol{position:absolute;display:block}
+#m1{left:0;top:2%;width:48%;height:46%}
+#m2{left:2%;top:56%;width:40%;height:38%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.board{max-width:540px;margin:0 auto}}
+
+/* subjects */
+.subjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.subj{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 10px 30px -18px rgba(14,122,99,.35)}
+.subj h3{margin-bottom:12px}
+.subj ul{margin:0;padding:0;list-style:none}
+.subj li{padding:11px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.subj li small{color:var(--mut);font-size:14px}
+.fav{font:700 22px Caveat,cursive;color:#d6336c}
+:root[data-theme=dark] .fav{color:var(--pink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fav{color:var(--pink)}}
+@media(max-width:700px){.subjs{grid-template-columns:1fr}}
+
+/* rates */
+.rates .lead{color:#c9d7d0}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:26px}
+.rate{background:rgba(255,255,255,.05);border:1.5px solid rgba(246,243,234,.18);border-radius:20px;padding:26px}
+.p{font:700 clamp(52px,7vw,72px) Fraunces,serif;color:var(--yel);line-height:1;display:inline-block}
+.p small{font:500 18px Inter,sans-serif;color:var(--chalk)}
+.pkg{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(246,243,234,.25);font-size:15px;color:#d9e3de}
+.perks{font-size:18px;color:#e8eeeb;max-width:62ch}
+.perks b{color:var(--yel);font-weight:600}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+
+/* how */
+.big{font-size:18px;max-width:64ch}
+.pol{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
+.pol div{padding:14px 0;border-top:1px dashed var(--line);font-size:15px;background:var(--bg)}
+.pol b{display:block;font:600 19px Fraunces,Georgia,serif;color:var(--acc);margin-bottom:2px}
+@media(max-width:700px){.pol{grid-template-columns:1fr}}
+
+/* about */
+.ab{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.photo{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,var(--b1),var(--b3));display:grid;place-items:center;color:var(--chalk);font:700 72px Fraunces,serif;overflow:hidden;transform:rotate(-2deg);box-shadow:0 18px 40px -20px rgba(0,0,0,.5);border:8px solid #fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pics{display:grid;gap:34px}
+.photo,.snap{position:relative;overflow:visible}
+.photo img{border-radius:14px}
+.photo::before,.snap::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,213,74,.55);box-shadow:0 2px 6px rgba(0,0,0,.18);z-index:2;border-radius:2px}
+.snap::before{width:80px;transform:translateX(-50%) rotate(5deg);background:rgba(255,143,171,.5)}
+
+.snap{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;transform:rotate(2.5deg);box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.snap img{display:block;width:100%;height:auto;border-radius:3px}
+.snap figcaption{font:600 19px Caveat,cursive;color:#33413c;text-align:center;padding-top:4px}
+
+.about .wrap>div:last-child{background:var(--bg);border-radius:20px;padding:4px 0}
+.bg{color:var(--mut);font-size:15px;border-top:1px dashed var(--line);padding-top:14px;margin-top:18px}
+@media(max-width:700px){.ab{grid-template-columns:1fr}.photo{max-width:230px}.pics{max-width:300px}.photo{max-width:none}}
+
+/* contact */
+.contact{text-align:center}
+.contact p{margin-inline:auto;color:#d9e3de}
+.mail{font:700 clamp(22px,3.6vw,34px) Caveat,cursive;color:var(--yel);word-break:break-all;margin:12px 0 22px}
+.contact .ctas{justify-content:center}
+#cpmsg{min-height:24px;margin-top:12px;font-size:15px;color:var(--pink)}
+
+/* intake form */
+.lt{color:#c9d7d0}
+.card{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 24px 60px -30px rgba(0,0,0,.6);max-width:820px}
+.prog{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--acc),#ff8fab);border-radius:9px;transition:width .3s}
+.stepn{font-size:14px;color:var(--mut);margin:10px 0 4px}
+fieldset{border:0;margin:0;padding:0}
+legend{font:700 clamp(24px,3vw,30px) Fraunces,Georgia,serif;margin-bottom:14px;padding:0}
+.q{margin-bottom:18px;display:grid;gap:8px}
+.ql{font-weight:600;font-size:16px}.ql small,.hint{font-weight:400;color:var(--mut);font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.chips button,.avail button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true],.avail button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.avail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.avail button{border-radius:12px;padding:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plans button{text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:15px Inter,sans-serif;min-height:44px}
+.plans button b{display:block;font:700 24px Fraunces,serif;color:var(--acc)}
+.plans button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0 4px}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:#d6336c;font-weight:600;min-height:22px;margin:8px 0}
+.nav2{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn.ghost.dark{color:var(--ink);border-color:var(--line)}
+.done h3{font-size:30px;margin-bottom:8px}
+.done ul{padding-left:18px;margin:0 0 18px}.done li{margin:4px 0}
+@media(max-width:640px){.row2,.plans{grid-template-columns:1fr}.avail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+/* faq */
+.faq{max-width:820px}
+details{border-top:1px dashed var(--line);background:var(--bg)}
+details:last-of-type{border-bottom:1px dashed var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:600 19px Fraunces,Georgia,serif;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 28px Inter,sans-serif;color:var(--acc)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:16px;color:var(--mut)}
+.contact p{color:var(--mut)}
+.contact .mail{color:var(--acc)}
+.flow{list-style:none;counter-reset:f;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.flow li{counter-increment:f;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:20px 20px 18px;font-size:16px;line-height:1.55;color:var(--mut)}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font:700 18px Fraunces,serif;margin-bottom:12px}
+.flow b{display:block;color:var(--ink);font:600 19px Fraunces,Georgia,serif;margin-bottom:4px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+footer{background:var(--b3);color:#93a9a0;font-size:13px;text-align:center;padding:18px 16px 28px}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>Wil <i>Wisdom</i></b>
+  <a class="l" href="#subjects">Subjects</a>
+  <a class="l" href="#rates">Rates</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="btn" href="#start">Get started</a>
+</nav>
+
+<header class="hero band board-bg">
+  <div class="wrap">
+    <div>
+      <h1>Chemistry, Organic Chemistry and Biochemistry. Let's make it <span id="mk">make sense.</span></h1>
+      <p>I'm Wil. One-on-one tutoring over Zoom for high school and college students who are tired of nodding along in class and still feeling lost.</p>
+      <div class="note">First call's on me
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 18 C 20 6, 38 26, 56 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M48 8 L57 14 L49 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#start">Set up a free 15-minute call</a>
+        <a class="btn ghost" href="#rates">Rates</a>
+      </div>
+    </div>
+    <div class="board" role="img" aria-label="Chalk drawings of caffeine and glucose molecules, an electron-pushing arrow and an enzyme kinetics curve">
+      <svg class="draw" viewBox="0 0 560 460" aria-hidden="true">
+        <text class="sk" x="40" y="226">Caffeine (orgo fuel)</text>
+        <path class="c y" d="M300 70 C 340 22, 410 22, 440 74"/>
+        <path class="c y" d="M428 62 L441 76 L447 57"/>
+        <text class="y" x="320" y="112">Electron pushing</text>
+        <g transform="translate(310 170)">
+          <line class="c" x1="0" y1="140" x2="220" y2="140"/>
+          <line class="c" x1="0" y1="140" x2="0" y2="0"/>
+          <path class="c pk" d="M0 140 C 30 60, 80 34, 215 26"/>
+          <line class="c" x1="0" y1="24" x2="215" y2="24" stroke-dasharray="6 8" opacity=".55"/>
+          <text x="150" y="16">Vmax</text>
+          <text x="84" y="172">[S]</text>
+          <text x="-30" y="70">v</text>
+        </g>
+        <text class="pk" x="330" y="374">Michaelis–Menten</text>
+        <text class="sk" x="40" y="452">Glucose</text>
+        <text class="y" x="300" y="440">ΔG &lt; 0, so it happens</text>
+      </svg>
+      <svg class="mol" id="m1" data-smiles="CN1C=NC2=C1C(=O)N(C(=O)N2C)C"></svg>
+      <svg class="mol" id="m2" data-smiles="OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"></svg>
+    </div>
+  </div>
+</header>
+
+<section id="subjects" class="band paper">
+  <div class="wrap">
+    <h2>What I tutor</h2>
+    <p class="lead">Bring whatever's stressing you out: the homework, the syllabus, the exam that's way too close. We work on your actual class, not some generic lesson plan.</p>
+    <div class="subjs">
+      <div class="subj">
+        <h3>High school</h3>
+        <ul>
+          <li>Chemistry <small>regular, honors, AP</small></li>
+          <li>Biology <small>regular, honors, AP</small></li>
+          <li>Test prep <small>unit tests, finals, AP exam</small></li>
+          <li>How to study it <small>Anki, practice problems, a real plan</small></li>
+        </ul>
+      </div>
+      <div class="subj">
+        <h3>College</h3>
+        <ul>
+          <li>General Chemistry I &amp; II</li>
+          <li>Organic Chemistry I &amp; II <small>mechanisms, synthesis, even NMR</small></li>
+          <li><span>Biochemistry <span class="fav" id="fav">My favorite</span></span> <small>enzymes, metabolism, all the pathways</small></li>
+          <li>Introductory Biology</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rates" class="band board-bg rates">
+  <div class="wrap">
+    <h2>What it costs</h2>
+    <p class="lead">I'm just getting started, so early students get a lower rate. Once my schedule fills up, it goes up.</p>
+    <div class="rgrid">
+      <div class="rate">
+        <h3>High school</h3>
+        <div class="p" id="p1">$35<small> / hour</small></div>
+        <div class="pkg">4-session package: $130</div>
+      </div>
+      <div class="rate">
+        <h3>College</h3>
+        <div class="p" id="p2">$45<small> / hour</small></div>
+        <div class="pkg">4-session package: $170</div>
+      </div>
+    </div>
+    <p class="perks">The first 15-minute call is <b>free</b>. Your first full session is <b>half off</b>. Send a friend my way and you both get <b>$10 off</b>.</p>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <h2>How sessions go</h2>
+    <ol class="flow">
+      <li><b>Free 15-minute call.</b> Tell me your class and what's tripping you up. Send your syllabus too, and I'll plan around your next exam.</li>
+      <li><b>Work through it together.</b> An hour on Zoom with a shared whiteboard, so we're both drawing structures and working problems, not just talking.</li>
+      <li><b>Leave with a plan.</b> After each session I send a quick recap and a few practice problems, so next time we pick up right where we left off.</li>
+    </ol>
+    <div class="pol">
+      <div><b>Where</b>Online over Zoom, with a shared digital whiteboard</div>
+      <div><b>When</b>Weekends and some weeknights. We'll find a time.</div>
+      <div><b>Payment</b>Before each session, by Venmo, Cash App or Zelle</div>
+      <div><b>Cancellations</b>Life happens. Cancel up to 24 hours before for free. After that, the session still counts.</div>
+      <div><b>Parents</b>A quick text or email after each session so you know how it went</div>
+      <div><b>Session length</b>60 minutes, or 90 if you want to go longer</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band paper about">
+  <div class="wrap ab">
+    <div class="pics">
+      <div class="photo" id="photo"><img src="img/wil.jpg" alt="Wil smiling outside under a flowering tree at UConn" width="640" height="800"></div>
+      <figure class="snap"><img src="img/periodic.jpg" alt="Wil in his graduation gown leaning on a periodic table display" width="960" height="720" loading="lazy"><figcaption>Graduation week, at the periodic table wall</figcaption></figure>
+    </div>
+    <div>
+      <h2>Hi, I'm Wil</h2>
+      <p>I help high school and college students get through chemistry, orgo and biochem. I graduated from UConn in 2026 as a pre-med and McNair Scholar, and I've tutored college chemistry before. Right now I'm studying for the MCAT, so this material is fresh for me every day.</p>
+      <p>In a session, I find exactly where things stopped clicking, then we work problems together step by step until you can do them without me. I care more about you understanding <em>why</em> a reaction or pathway works than memorizing it, because that's what holds up on the exam.</p>
+      <p>Biochem is my favorite, and orgo is where most people get stuck, so those are my sweet spots. If you're behind, stressed, or just want someone patient to explain it a different way, we'll get along fine.</p>
+      <p class="bg">UConn, Class of 2026, Pre-Med · McNair Scholar · Former college chemistry tutor</p>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="band board-bg">
+  <div class="wrap">
+    <h2>Tell me what you need</h2>
+    <p class="lead lt">Two minutes, tops. The more you tell me, the more useful our first call is. I'll get back to you within a day.</p>
+    <form id="intake" class="card" novalidate>
+      <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      <p class="stepn" id="stepn">Step 1 of 4</p>
+
+      <fieldset class="step" data-step="1">
+        <legend>The class</legend>
+        <div class="q"><span class="ql">Who's filling this out?</span>
+          <div class="seg" data-name="who"><button type="button" data-v="Student">I'm the student</button><button type="button" data-v="Parent">I'm a parent</button></div></div>
+        <div class="q"><span class="ql">Level</span>
+          <div class="seg" data-name="level"><button type="button" data-v="High school">High school</button><button type="button" data-v="College">College</button></div></div>
+        <div class="q"><label class="ql" for="course">Course</label>
+          <select id="course" name="course" disabled><option value="">Pick a level first</option></select></div>
+        <div class="q" id="courseOtherQ" hidden><label class="ql" for="courseOther">Which course?</label><input id="courseOther" name="courseOther" placeholder="e.g. Chemistry for Health Sciences"></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend>What you're working on</legend>
+        <div class="q"><span class="ql">Topics you want help with <small>(tap any)</small></span><div class="chips" id="topics"></div></div>
+        <div class="q"><label class="ql" for="topicOther">Anything else, or a specific chapter?</label><input id="topicOther" name="topicOther" placeholder="e.g. Chapter 7, Grignard reactions"></div>
+        <div class="q"><span class="ql">What kind of help?</span>
+          <div class="seg wrapseg" data-name="help"><button type="button" data-v="Weekly sessions">Weekly sessions</button><button type="button" data-v="Exam prep">Exam coming up</button><button type="button" data-v="Homework help">Homework help</button><button type="button" data-v="Just once">Just once</button></div></div>
+        <div class="row2">
+          <div class="q"><label class="ql" for="exam">Next exam date <small>(if you know)</small></label><input type="date" id="exam" name="exam"></div>
+          <div class="q"><label class="ql" for="school">School <small>(optional)</small></label><input id="school" name="school" placeholder="e.g. Manchester High, UConn"></div>
+        </div>
+        <div class="q"><label class="ql" for="hard">What's been the hardest part?</label><textarea id="hard" name="hard" rows="3" placeholder="e.g. I can follow the mechanisms in lecture but freeze on the exam"></textarea></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3" hidden>
+        <legend>When and how much</legend>
+        <div class="q"><span class="ql">When are you usually free? <small>(tap any)</small></span>
+          <div class="avail" id="avail"></div></div>
+        <div class="q"><span class="ql">Which option sounds right?</span>
+          <div class="plans" id="plans"></div>
+          <p class="hint">Your first full session is half off either way. Nothing is charged until after our free call.</p></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4" hidden>
+        <legend>How to reach you</legend>
+        <div class="row2">
+          <div class="q"><label class="ql" for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="q"><label class="ql" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row2">
+          <div class="q"><label class="ql" for="phone">Phone <small>(optional)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="q"><span class="ql">Best way to reach you</span>
+            <div class="seg" data-name="contactBy"><button type="button" data-v="Email">Email</button><button type="button" data-v="Text">Text</button></div></div>
+        </div>
+        <div class="row2" id="kidRow" hidden>
+          <div class="q"><label class="ql" for="student">Student's first name</label><input id="student" name="student"></div>
+        </div>
+        <div class="row2" id="parentRow" hidden>
+          <div class="q"><label class="ql" for="pname">Parent's name</label><input id="pname" name="pname"></div>
+          <div class="q"><label class="ql" for="pemail">Parent's email</label><input id="pemail" name="pemail" type="email"></div>
+        </div>
+        <div class="row2">
+          <div class="q"><label class="ql" for="heard">How did you hear about me?</label>
+            <select id="heard" name="heard"><option value="">Choose one</option><option>A friend</option><option>Facebook</option><option>Nextdoor</option><option>Instagram or TikTok</option><option>My school</option><option>Google</option><option>Other</option></select></div>
+          <div class="q"><label class="ql" for="ref">Referred by someone? <small>(you both get $10 off)</small></label><input id="ref" name="ref" placeholder="Their name"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="age" name="age"> <span>The student is 13 or older, and if they're under 18, a parent knows about this request.</span></label>
+        <input type="text" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      </fieldset>
+
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav2">
+        <button type="button" class="btn ghost dark" id="back" hidden>Back</button>
+        <button type="button" class="btn" id="next">Next</button>
+        <button type="submit" class="btn" id="send" hidden>Send it</button>
+      </div>
+    </form>
+
+    <div class="card done" id="done" hidden>
+      <h3>Got it!</h3>
+      <p id="doneMsg">I'll reach out within a day to set up your free 15-minute call. Here's what you sent:</p>
+      <ul id="sum"></ul>
+      <div class="ctas"><button type="button" class="btn" id="copySum">Copy summary</button><a class="btn ghost dark" id="mailSum" href="#">Email it to me instead</a></div>
+      <p class="hint" id="sumMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band paper">
+  <div class="wrap faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Do you tutor in person?</summary><p>Not right now, it's all on Zoom. It works really well for chem: we share a whiteboard, I can draw mechanisms out live, and you don't have to drive anywhere.</p></details>
+    <details><summary>What do I need for a session?</summary><p>A laptop or tablet with Zoom, plus your notes, homework or practice exam. A tablet with a stylus is nice for drawing structures, but a mouse works fine.</p></details>
+    <details><summary>Can a parent sit in?</summary><p>Of course. For high school students I also send parents a quick update after each session.</p></details>
+    <details><summary>What if I'm not sure what I'm stuck on?</summary><p>Super normal. Half the time it's one concept from three chapters back. Pick the course, tell me what's going on, and we'll find it on the free call.</p></details>
+    <details><summary>Do you help with AP exams and finals?</summary><p>Yes. Give me the exam date and I'll work backward from it, so we're not cramming the week before.</p></details>
+    <details><summary>How does payment work?</summary><p>After our free call, you pay before each session (or up front for a 4-session package) by Venmo, Cash App or Zelle. I never ask for card numbers.</p></details>
+    <details><summary>What's your cancellation policy?</summary><p>Cancel or reschedule for free up to 24 hours before. Later than that, I still charge for the session.</p></details>
+    <details><summary>Do you tutor middle school?</summary><p>Not right now. I work with high school and college students only.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="band paper contact">
+  <div class="wrap">
+    <h2>Rather just email?</h2>
+    <p>Totally fine. Send your name, the class, and what's going on. I usually write back the same day.</p>
+    <div class="mail" id="mail">wilwisdomtutoring@gmail.com</div>
+    <div class="ctas">
+      <a class="btn" id="mailto" href="mailto:wilwisdomtutoring@gmail.com?subject=Tutoring%20intro%20call">Email me</a>
+      <button class="btn ghost dark" id="copy" type="button">Copy email</button>
+    </div>
+    <div id="cpmsg" aria-live="polite"></div>
+  </div>
+</section>
+<footer>Independent tutoring. Not affiliated with or endorsed by the University of Connecticut.</footer>
+
+<script>
+{
+  const mail = document.getElementById('mail').textContent.trim();
+  const msg = document.getElementById('cpmsg');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(mail); msg.textContent = 'Email copied.'; }
+    catch (e) { msg.textContent = 'Copy this address: ' + mail; }
+  });
+}
+</script>
+<script src="form.js?v=3"></script>
+<script src="lib/smiles-drawer.min.js"></script>
+<script src="lib/rough-notation.iife.js"></script>
+<script>
+{
+  // real molecule structures, drawn in chalk colors
+  try {
+    const chalk = {C:'#f6f3ea',O:'#ff8fab',N:'#8fd3ff',F:'#f6f3ea',CL:'#f6f3ea',BR:'#f6f3ea',I:'#f6f3ea',P:'#ffd54a',S:'#ffd54a',B:'#f6f3ea',SI:'#f6f3ea',H:'#f6f3ea',BACKGROUND:'transparent'};
+    for (const el of document.querySelectorAll('svg.mol')) {
+      const r = el.getBoundingClientRect();
+      const d = new SmilesDrawer.SvgDrawer({width: Math.max(160, r.width), height: Math.max(140, r.height), bondThickness: 1.6, fontSizeLarge: 7, fontSizeSmall: 5, padding: 14, themes: {chalk}});
+      SmilesDrawer.parse(el.dataset.smiles, tree => d.draw(tree, el, 'chalk'), () => {});
+    }
+  } catch (e) {}
+
+  // hand-drawn highlights
+  try {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const RN = RoughNotation;
+    const a = [
+      RN.annotate(document.getElementById('mk'), {type:'underline', color:'#ff8fab', strokeWidth:3, padding:2, animate:!still}),
+      RN.annotate(document.getElementById('p1'), {type:'circle', color:'#ff8fab', strokeWidth:2, padding:10, animate:!still}),
+      RN.annotate(document.getElementById('fav'), {type:'underline', color:'#d6336c', strokeWidth:2, animate:!still})
+    ];
+    const go = () => RN.annotationGroup(a).show();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 150));
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
