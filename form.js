@@ -39,6 +39,7 @@
     $('topics').innerHTML = list.length ? list.map(t => chip(t, st.topics.has(t))).join('') : '<span class="hint">Write your topics in the box below.</span>';
   }
   $('avail').innerHTML = SLOTS.map(s => chip(s, false)).join('');
+  { const t = new Date(); $('exam').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
 
   // segmented single-choice buttons
   for (const seg of form.querySelectorAll('.seg')) {
@@ -86,6 +87,7 @@
     if (n === 2) {
       if (!st.topics.size && !$('topicOther').value.trim() && !$('hard').value.trim()) return 'Pick at least one topic, or tell me what\'s going on.';
       if (!st.help) return 'Pick what kind of help you want.';
+      if ($('exam').value && $('exam').value < $('exam').min) return 'That exam date already passed. Pick an upcoming one, or leave it blank.';
     }
     if (n === 3) {
       if (!st.avail.size) return 'Tap at least one time you\'re usually free.';
@@ -134,6 +136,15 @@
   function finish(d, sent) {
     form.hidden = true;
     $('done').hidden = false;
+    const course = d['Course'] || 'your class';
+    const topic = (d['Topics'] || '').split(',')[0].trim();
+    $('callQ').textContent = `Want to set up your free 15-minute call to talk about ${topic ? topic + ' in ' + course : course} and make a plan?`;
+    $('yesCall').onclick = () => {
+      const f = $('bookFrame'); if (!f.src) f.src = f.dataset.src;
+      $('askCall').hidden = true; $('laterMsg').hidden = true; $('bookWrap').hidden = false;
+      $('bookWrap').scrollIntoView({block: 'start'});
+    };
+    $('noCall').onclick = () => { $('askCall').hidden = true; $('laterMsg').hidden = false; };
     $('sum').innerHTML = Object.entries(d).map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('');
     const text = Object.entries(d).map(([k, v]) => `${k}: ${v}`).join('\n');
     $('mailSum').href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent('Tutoring request: ' + (d['Course'] || ''))}&body=${encodeURIComponent(text)}`;
